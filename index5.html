@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Robin Viopol — Growth Marketer & Entrepreneur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --surface: #111111;
+    --surface2: #1A1A1A;
+    --gold: #C9922A;
+    --gold-light: #EAB95A;
+    --gold-dim: #8B6420;
+    --white: #E8E4DC;
+    --muted: #7A7570;
+    --border: rgba(201,146,42,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--gold); border: 0.5px solid var(--gold);
+    padding: 0.5rem 1.2rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 22px; height: 1px; background: var(--white); display: block; transition: all 0.3s; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,146,42,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-text { padding-top: 5rem; }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 0.5px; background: var(--gold); }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 400; line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-bio {
+    font-size: 15px; color: var(--muted);
+    max-width: 480px; margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--gold); color: var(--black);
+    padding: 0.9rem 2rem; text-decoration: none;
+    transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-secondary {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); border: 0.5px solid rgba(232,228,220,0.3);
+    padding: 0.9rem 2rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-image-wrap {
+    display: flex; justify-content: center; align-items: center;
+    padding-top: 5rem;
+    position: relative;
+  }
+  .hero-img-frame {
+    position: relative;
+    width: 380px; height: 480px;
+  }
+  .hero-img-frame::before {
+    content: '';
+    position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 0.5px solid var(--gold-dim);
+    z-index: 0;
+  }
+  .hero-img-frame img {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  .hero-tag {
+    position: absolute; bottom: -1rem; left: -2rem; z-index: 2;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 0.5px; background: var(--gold-dim); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400; line-height: 1.15;
+    margin-bottom: 1rem; color: var(--white);
+  }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.9; margin-bottom: 1.2rem; }
+  .about-text p span { color: var(--white); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card {
+    border: 0.5px solid var(--border);
+    padding: 1.5rem;
+    background: var(--surface2);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--gold); font-weight: 400;
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 0.4rem; letter-spacing: 0.05em; }
+
+  .lang-list { margin-top: 2rem; }
+  .lang-list h4 { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .lang-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .lang-tag {
+    font-size: 12px; padding: 0.3rem 0.8rem;
+    border: 0.5px solid var(--border); color: var(--muted);
+  }
+
+  /* WHAT I DO */
+  #services { background: var(--black); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px; margin-top: 3rem; background: var(--border); }
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: var(--surface); }
+  .service-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--gold-dim); letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 400;
+    margin-bottom: 0.8rem; color: var(--white);
+  }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* VENTURES */
+  #ventures { background: var(--surface); }
+  .venture-feature {
+    margin-top: 3rem;
+    border: 0.5px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .venture-info { padding: 3rem; }
+  .venture-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); border: 0.5px solid var(--gold-dim);
+    padding: 0.3rem 0.8rem; margin-bottom: 1.5rem;
+  }
+  .venture-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 400;
+    margin-bottom: 1rem; color: var(--white);
+  }
+  .venture-info p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+  .venture-visual {
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; min-height: 300px;
+  }
+  .venture-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,146,42,0.12) 0%, transparent 70%);
+  }
+  .venture-glyph {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 700;
+    color: rgba(201,146,42,0.12);
+    letter-spacing: -0.05em;
+    position: relative; z-index: 1;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 1.5px; background: var(--border); }
+  .project-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .project-card:hover { background: var(--surface2); }
+  .project-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 400;
+    margin-bottom: 0.8rem; color: var(--white);
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .project-tag { font-size: 11px; color: var(--gold-dim); font-family: 'Space Mono', monospace; }
+  .project-tag::before { content: '#'; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--black); }
+  .exp-grid { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+  .exp-card {
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    padding: 2rem 2.5rem;
+    transition: border-color 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(201,146,42,0.4); }
+  .exp-card-header {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .exp-logo {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); font-weight: 400;
+  }
+  .exp-meta { flex: 1; }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--white); margin-bottom: 0.2rem;
+  }
+  .exp-company { font-size: 12px; color: var(--muted); margin-bottom: 0.2rem; }
+  .exp-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .exp-desc {
+    font-size: 13px; color: var(--muted); line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .exp-achievements { list-style: none; margin-bottom: 2rem; }
+  .exp-achievements li {
+    font-size: 13px; color: var(--white);
+    padding: 0.55rem 0;
+    border-bottom: 0.5px solid rgba(201,146,42,0.07);
+    display: flex; align-items: baseline; gap: 0.7rem;
+    line-height: 1.5;
+  }
+  .exp-achievements li:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-achievements li::before {
+    content: '';
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 5px;
+  }
+
+  /* DASHBOARD */
+  .dash-wrap {
+    background: #0D0D0D;
+    border: 0.5px solid rgba(201,146,42,0.2);
+    border-radius: 6px;
+    padding: 0;
+    margin-top: 1.5rem;
+    overflow: hidden;
+  }
+  .dash-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 1.2rem;
+    background: #111;
+    border-bottom: 0.5px solid rgba(201,146,42,0.12);
+  }
+  .dash-header-left { display: flex; align-items: center; gap: 0.6rem; }
+  .dash-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dash-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .dash-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--muted);
+    background: var(--surface2);
+    border: 0.5px solid rgba(201,146,42,0.12); padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .dash-body { padding: 1.2rem; }
+
+  /* KPI ROW */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .kpi-card {
+    background: #111;
+    border: 0.5px solid rgba(201,146,42,0.12);
+    border-radius: 4px; padding: 0.9rem 1rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .kpi-card:hover { border-color: rgba(201,146,42,0.35); }
+  .kpi-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8.5px; color: var(--muted); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .kpi-delta {
+    font-size: 10px; color: #4ade80;
+    font-family: 'Space Mono', monospace;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .kpi-delta.neutral { color: var(--muted); }
+
+  /* CHARTS ROW */
+  .charts-row {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 0.7rem;
+  }
+  .chart-box {
+    background: #111;
+    border: 0.5px solid rgba(201,146,42,0.12);
+    border-radius: 4px; padding: 1rem;
+    position: relative;
+  }
+  .chart-box-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .chart-box-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--muted); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .chart-box-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px; color: var(--gold-dim);
+    background: rgba(201,146,42,0.08);
+    padding: 2px 6px; border-radius: 2px;
+  }
+  .chart-box canvas { width: 100% !important; display: block; }
+
+  /* DONUT */
+  .donut-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    padding-top: 0.5rem;
+  }
+  .donut-legend { width: 100%; }
+  .legend-item {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 9.5px; color: var(--muted); margin-bottom: 0.45rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .legend-left { display: flex; align-items: center; gap: 0.5rem; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .legend-pct { color: var(--white); }
+
+  /* AREA CHART LABEL */
+  .chart-legend-row {
+    display: flex; gap: 1rem; margin-bottom: 0.6rem; flex-wrap: wrap;
+  }
+  .chart-legend-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: 'Space Mono', monospace; font-size: 9px; color: var(--muted);
+  }
+  .chart-legend-line {
+    width: 16px; height: 2px; border-radius: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .kpi-row { grid-template-columns: repeat(2,1fr); }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .skill-group h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    font-size: 12px; padding: 0.4rem 1rem;
+    border: 0.5px solid var(--border); color: var(--muted);
+    transition: all 0.3s;
+  }
+  .skill-pill:hover { border-color: var(--gold); color: var(--white); }
+
+  /* CERTIFICATIONS */
+  #certs { background: var(--black); }
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .cert-card {
+    border: 0.5px solid var(--border); padding: 1.8rem;
+    background: var(--surface);
+    transition: border-color 0.3s;
+  }
+  .cert-card:hover { border-color: var(--gold); }
+  .cert-icon { font-size: 1.5rem; margin-bottom: 0.8rem; color: var(--gold); }
+  .cert-card h4 { font-size: 14px; color: var(--white); margin-bottom: 0.3rem; font-weight: 400; }
+  .cert-card p { font-size: 12px; color: var(--muted); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,146,42,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #contact h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 1rem; }
+  #contact p { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; }
+  .contact-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--muted); text-decoration: none;
+    border-bottom: 0.5px solid transparent;
+    transition: all 0.3s;
+    padding-bottom: 2px;
+  }
+  .contact-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 0.5px solid var(--border);
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+  footer span { color: var(--gold); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; text-align: center; gap: 2rem; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-bio { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-image-wrap { padding-top: 0; }
+    .hero-img-frame { width: 260px; height: 320px; }
+
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .services-grid, .venture-feature, .projects-grid,
+    .skills-grid, .certs-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+  }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">RV — Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">What I Do</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:Cyclun@gmail.com">Let's Talk</a>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">Founder, Cyclun</div>
+    <h1>Growth.<br><em>Venture.</em><br>Impact.</h1>
+    <p class="hero-bio">
+      Entrepreneur, growth marketer, and community builder helping ideas evolve into sustainable ventures that create real-world value through technology and creativity.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#ventures">See My Work</a>
+      <a class="btn-secondary" href="#contact">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-image-wrap fade-up">
+    <div class="hero-img-frame">
+      <img src="./rob.jpg" >
+      <div class="hero-tag">Robin Mfon Asuquo · AKA Robin Viopol</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Builder of brands,<br>communities & ventures</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>I'm <span>Robin Mfon Asuquo</span>, known professionally as Robin Viopol — a growth marketer, entrepreneur, and community builder based in Akwa Ibom, Nigeria.</p>
+      <p>I founded <span>Cyclun</span>, a company that builds digital products and brands through technology and creativity. My work sits at the intersection of marketing strategy, community growth, and product thinking.</p>
+      <p>With experience spanning Web3, fintech, and consumer brands, I specialize in transforming ideas into scalable ventures — driving growth, building trust, and creating systems that sustain momentum.</p>
+      <div class="lang-list">
+        <h4>Languages</h4>
+        <div class="lang-tags">
+          <span class="lang-tag">English</span>
+          <span class="lang-tag">Ibibio</span>
+          <span class="lang-tag">Chinese (Mandarin)</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats fade-up">
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6+</div>
+        <div class="stat-label">Companies worked with</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Countries represented</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Web3</div>
+        <div class="stat-label">Ecosystem focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- WHAT I DO -->
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <h2>Four pillars of<br>how I create value</h2>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <h3>Growth Marketing</h3>
+      <p>Data-driven marketing strategies that align with product roadmaps. From brand identity to campaign execution — I build marketing systems that scale.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <h3>Community Building</h3>
+      <p>Building and scaling vibrant communities across Web3 and beyond. I foster engagement, organize events, and create the infrastructure that keeps people connected.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <h3>Product Development</h3>
+      <p>From wireframing to go-to-market strategy, I work alongside product teams to ensure what's built actually reaches and resonates with the right audience.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <h3>Brand Strategy</h3>
+      <p>Defining and refining brand voice, messaging, and identity. I help companies communicate who they are with clarity and consistency across every touchpoint.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- VENTURES & PROJECTS -->
+<section id="ventures">
+  <div class="section-label">Ventures & Projects</div>
+  <h2>Work that speaks<br>for itself</h2>
+
+  <div class="venture-feature fade-up">
+    <div class="venture-info">
+      <div class="venture-badge">Founder</div>
+      <h3>Cyclun</h3>
+      <p>Building digital products and brands through technology and creativity. Cyclun is where ideas become ventures — combining strategic marketing, product thinking, and brand development under one roof.</p>
+      <p style="font-size:13px; color: var(--muted);">Digital Products · Brand Building · Technology · Creativity</p>
+    </div>
+    <div class="venture-visual">
+      <div class="venture-glyph">C</div>
+    </div>
+  </div>
+
+  <div class="projects-grid" style="margin-top: 1.5px;">
+    <div class="project-card fade-up">
+      <h4>Web3Nigeria</h4>
+      <p style="font-size:13px; color:var(--muted); line-height:1.7;">Led expansion strategy and community growth, organized educational events and meetups, and built lasting partnerships across the Nigerian Web3 ecosystem.</p>
+      <div class="project-tags">
+        <span class="project-tag">expansion</span>
+        <span class="project-tag">community-growth</span>
+        <span class="project-tag">web3-education</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <h4>Magna</h4>
+      <p style="font-size:13px; color:var(--muted); line-height:1.7;">Discord moderation, community problem-solving, and project marketing — helping Magna establish a credible and active community presence.</p>
+      <div class="project-tags">
+        <span class="project-tag">discord</span>
+        <span class="project-tag">moderation</span>
+        <span class="project-tag">web3-marketing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Where I've built<br>and led</h2>
+  <div class="exp-grid">
+
+    <!-- DEMZ LABS -->
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-logo">D</div>
+        <div class="exp-meta">
+          <div class="exp-role">Marketing Lead</div>
+          <div class="exp-company">Demz Labs · Remote</div>
+          <div class="exp-date">Dec 2024 — Present</div>
+        </div>
+      </div>
+      <p class="exp-desc">Developed and executed a comprehensive marketing strategy aligned with the company's goals, product roadmap, and vision in the Web3 space.</p>
+      <ul class="exp-achievements">
+        <li>Built full marketing strategy from zero for a Web3 company</li>
+        <li>Grew community presence across multiple Web3 platforms</li>
+        <li>Defined brand identity, messaging, and voice for the Web3 space</li>
+        <li>Coordinated with product teams on every feature and launch</li>
+      </ul>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="dash-header-left">
+            <div class="dash-dot" style="background:#C9922A;"></div>
+            <div class="dash-dot" style="background:#5C3D0E;"></div>
+            <div class="dash-dot" style="background:#3a3a3a;"></div>
+            <span class="dash-title">Demz Labs — Marketing Analytics</span>
+          </div>
+          <span class="dash-badge">Dec 2024 – Present</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Community Members</div><div class="kpi-value">12.4K</div><div class="kpi-delta">↑ +287% growth</div></div>
+            <div class="kpi-card"><div class="kpi-label">Brand Reach</div><div class="kpi-value">38K</div><div class="kpi-delta">↑ +142% reach</div></div>
+            <div class="kpi-card"><div class="kpi-label">Engagement Rate</div><div class="kpi-value">6.8%</div><div class="kpi-delta">↑ +3.2pp</div></div>
+            <div class="kpi-card"><div class="kpi-label">Campaigns Run</div><div class="kpi-value">14</div><div class="kpi-delta neutral">● Active</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Community Growth Over Time</span>
+                <span class="chart-box-tag">6 months</span>
+              </div>
+              <div class="chart-legend-row">
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#C9922A;"></div>Members</div>
+              </div>
+              <canvas id="demzLine" height="110"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Channel Mix</span>
+                <span class="chart-box-tag">Distribution</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="demzDonut" height="110" width="110"></canvas>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#C9922A"></span>Twitter/X</div><span class="legend-pct">42%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#EAB95A"></span>Discord</div><span class="legend-pct">31%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#5C3D0E"></span>Telegram</div><span class="legend-pct">27%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEB3NIGERIA -->
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-logo">W</div>
+        <div class="exp-meta">
+          <div class="exp-role">Head of Expansion</div>
+          <div class="exp-company">Web3Nigeria · Remote</div>
+          <div class="exp-date">Nov 2024 — Present</div>
+        </div>
+      </div>
+      <p class="exp-desc">Developing and implementing strategies for community growth and expansion across Nigeria's Web3 ecosystem.</p>
+      <ul class="exp-achievements">
+        <li>Driving nationwide expansion of one of Nigeria's most active Web3 communities</li>
+        <li>Organized events, workshops, and meetups promoting Web3 education</li>
+        <li>Built relationships with community members, partners, and stakeholders</li>
+        <li>Oversaw day-to-day operations aligned with organizational goals</li>
+      </ul>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="dash-header-left">
+            <div class="dash-dot" style="background:#C9922A;"></div>
+            <div class="dash-dot" style="background:#5C3D0E;"></div>
+            <div class="dash-dot" style="background:#3a3a3a;"></div>
+            <span class="dash-title">Web3Nigeria — Community Dashboard</span>
+          </div>
+          <span class="dash-badge">Nov 2024 – Present</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Total Members</div><div class="kpi-value">50K+</div><div class="kpi-delta">↑ +316% growth</div></div>
+            <div class="kpi-card"><div class="kpi-label">Monthly Active</div><div class="kpi-value">18.2K</div><div class="kpi-delta">↑ +89% MAU</div></div>
+            <div class="kpi-card"><div class="kpi-label">Events Hosted</div><div class="kpi-value">24</div><div class="kpi-delta neutral">● Ongoing</div></div>
+            <div class="kpi-card"><div class="kpi-label">Retention Rate</div><div class="kpi-value">71%</div><div class="kpi-delta">↑ +18pp</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Member Growth & Monthly Actives</span>
+                <span class="chart-box-tag">6 months</span>
+              </div>
+              <div class="chart-legend-row">
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#C9922A;"></div>Total Members</div>
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#EAB95A;"></div>MAU</div>
+              </div>
+              <canvas id="w3nLine" height="110"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Engagement Mix</span>
+                <span class="chart-box-tag">Distribution</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="w3nDonut" height="110" width="110"></canvas>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#C9922A"></span>Events</div><span class="legend-pct">38%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#EAB95A"></span>Online</div><span class="legend-pct">44%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#5C3D0E"></span>Partners</div><span class="legend-pct">18%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCALSOLANA -->
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-logo">L</div>
+        <div class="exp-meta">
+          <div class="exp-role">Country Manager</div>
+          <div class="exp-company">Localsolana · Remote</div>
+          <div class="exp-date">Jul 2024 — Jan 2025</div>
+        </div>
+      </div>
+      <p class="exp-desc">Led Nigerian market strategy for a P2P crypto platform — from user acquisition to community growth and brand representation.</p>
+      <ul class="exp-achievements">
+        <li>Served as the face of Localsolana in Nigeria at crypto conferences and media</li>
+        <li>Developed and executed localized user acquisition strategies</li>
+        <li>Cultivated an active P2P community across social media platforms</li>
+        <li>Conducted market research on local crypto adoption to shape growth strategy</li>
+      </ul>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="dash-header-left">
+            <div class="dash-dot" style="background:#C9922A;"></div>
+            <div class="dash-dot" style="background:#5C3D0E;"></div>
+            <div class="dash-dot" style="background:#3a3a3a;"></div>
+            <span class="dash-title">Localsolana — Nigeria Market</span>
+          </div>
+          <span class="dash-badge">Jul 2024 – Jan 2025</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Registered Users</div><div class="kpi-value">25K</div><div class="kpi-delta">↑ +455% growth</div></div>
+            <div class="kpi-card"><div class="kpi-label">P2P Volume</div><div class="kpi-value">$2.1M</div><div class="kpi-delta">↑ +210% vol</div></div>
+            <div class="kpi-card"><div class="kpi-label">DAU</div><div class="kpi-value">3.8K</div><div class="kpi-delta">↑ +178% DAU</div></div>
+            <div class="kpi-card"><div class="kpi-label">MAU</div><div class="kpi-value">14.6K</div><div class="kpi-delta">↑ +322% MAU</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">User Acquisition — DAU vs MAU Trend</span>
+                <span class="chart-box-tag">7 months</span>
+              </div>
+              <div class="chart-legend-row">
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#C9922A;"></div>Registered Users</div>
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#EAB95A;"></div>DAU</div>
+              </div>
+              <canvas id="localLine" height="110"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Acquisition Source</span>
+                <span class="chart-box-tag">Distribution</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="localDonut" height="110" width="110"></canvas>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#C9922A"></span>Referral</div><span class="legend-pct">45%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#EAB95A"></span>Organic</div><span class="legend-pct">33%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#5C3D0E"></span>Events</div><span class="legend-pct">22%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPENWAVER -->
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-logo">O</div>
+        <div class="exp-meta">
+          <div class="exp-role">Senior Consultant (Part-Time)</div>
+          <div class="exp-company">Openwaver · Remote</div>
+          <div class="exp-date">Nov 2023 — Jul 2024</div>
+        </div>
+      </div>
+      <p class="exp-desc">Advised on strategic execution and business development while supporting client delivery across multiple engagements.</p>
+      <ul class="exp-achievements">
+        <li>Advised leadership on day-to-day operations and strategic direction</li>
+        <li>Led outreach and prospecting to generate new business pipelines</li>
+        <li>Developed project plans ensuring successful client engagement delivery</li>
+        <li>Conducted client satisfaction reviews to identify improvement areas</li>
+      </ul>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="dash-header-left">
+            <div class="dash-dot" style="background:#C9922A;"></div>
+            <div class="dash-dot" style="background:#5C3D0E;"></div>
+            <div class="dash-dot" style="background:#3a3a3a;"></div>
+            <span class="dash-title">Openwaver — Consulting Impact</span>
+          </div>
+          <span class="dash-badge">Nov 2023 – Jul 2024</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Clients Advised</div><div class="kpi-value">20+</div><div class="kpi-delta">↑ +8 QoQ</div></div>
+            <div class="kpi-card"><div class="kpi-label">Satisfaction Score</div><div class="kpi-value">94%</div><div class="kpi-delta">↑ +12pp</div></div>
+            <div class="kpi-card"><div class="kpi-label">Deals Closed</div><div class="kpi-value">11</div><div class="kpi-delta">↑ +5 QoQ</div></div>
+            <div class="kpi-card"><div class="kpi-label">Retention</div><div class="kpi-value">82%</div><div class="kpi-delta neutral">● Strong</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Client Engagements Over Time</span>
+                <span class="chart-box-tag">9 months</span>
+              </div>
+              <div class="chart-legend-row">
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#C9922A;"></div>Active Clients</div>
+              </div>
+              <canvas id="openLine" height="110"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Engagement Type</span>
+                <span class="chart-box-tag">Distribution</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="openDonut" height="110" width="110"></canvas>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#C9922A"></span>Strategy</div><span class="legend-pct">50%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#EAB95A"></span>Operations</div><span class="legend-pct">30%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#5C3D0E"></span>Outreach</div><span class="legend-pct">20%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PITCHWARRIOR -->
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-logo">P</div>
+        <div class="exp-meta">
+          <div class="exp-role">Marketing Executive</div>
+          <div class="exp-company">Pitchwarrior · Remote</div>
+          <div class="exp-date">Jul 2022 — Oct 2023</div>
+        </div>
+      </div>
+      <p class="exp-desc">Drove data-driven marketing campaigns and managed budgets across multiple client verticals.</p>
+      <ul class="exp-achievements">
+        <li>Utilized data-driven insights to inform and refine marketing strategies</li>
+        <li>Collaborated cross-functionally to execute seamless marketing campaigns</li>
+        <li>Managed budgets and tracked expenses to maintain profitability</li>
+        <li>Ran regular performance analysis to optimize campaigns continuously</li>
+      </ul>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="dash-header-left">
+            <div class="dash-dot" style="background:#C9922A;"></div>
+            <div class="dash-dot" style="background:#5C3D0E;"></div>
+            <div class="dash-dot" style="background:#3a3a3a;"></div>
+            <span class="dash-title">Pitchwarrior — Campaign Performance</span>
+          </div>
+          <span class="dash-badge">Jul 2022 – Oct 2023</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Campaigns Run</div><div class="kpi-value">32</div><div class="kpi-delta neutral">● Consistent</div></div>
+            <div class="kpi-card"><div class="kpi-label">Avg. ROI</div><div class="kpi-value">247%</div><div class="kpi-delta">↑ +165pp</div></div>
+            <div class="kpi-card"><div class="kpi-label">Budget Managed</div><div class="kpi-value">$180K</div><div class="kpi-delta">↑ Profitable</div></div>
+            <div class="kpi-card"><div class="kpi-label">Conversion Rate</div><div class="kpi-value">4.3%</div><div class="kpi-delta">↑ +1.8pp</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">ROI Growth Over Campaign Cycles</span>
+                <span class="chart-box-tag">5 quarters</span>
+              </div>
+              <div class="chart-legend-row">
+                <div class="chart-legend-item"><div class="chart-legend-line" style="background:#C9922A;"></div>ROI %</div>
+              </div>
+              <canvas id="pitchLine" height="110"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-box-header">
+                <span class="chart-box-title">Budget Allocation</span>
+                <span class="chart-box-tag">Distribution</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="pitchDonut" height="110" width="110"></canvas>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#C9922A"></span>Paid Ads</div><span class="legend-pct">48%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#EAB95A"></span>Content</div><span class="legend-pct">32%</span></div>
+                  <div class="legend-item"><div class="legend-left"><span class="legend-dot" style="background:#5C3D0E"></span>Events</div><span class="legend-pct">20%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2>Tools of the trade</h2>
+  <div class="skills-grid">
+    <div class="skill-group fade-up">
+      <h4>Technical Skills</h4>
+      <div class="skill-list">
+        <span class="skill-pill">Digital Marketing</span>
+        <span class="skill-pill">Wireframing</span>
+        <span class="skill-pill">Canva</span>
+        <span class="skill-pill">Data Analytics</span>
+        <span class="skill-pill">Brand Management</span>
+        <span class="skill-pill">Community Growth</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <h4>Soft Skills</h4>
+      <div class="skill-list">
+        <span class="skill-pill">Leadership</span>
+        <span class="skill-pill">Strategic Planning</span>
+        <span class="skill-pill">Problem Solving</span>
+        <span class="skill-pill">Communication</span>
+        <span class="skill-pill">Budgeting</span>
+        <span class="skill-pill">Event Planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">Certifications</div>
+  <h2>Credentials</h2>
+  <div class="certs-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-icon">◆</div>
+      <h4>Digital Ad Certificate</h4>
+      <p>Digital Marketing · Digital Ad — September 2023</p>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">◆</div>
+      <h4>Digital Ad Expert</h4>
+      <p>Advanced Digital Advertising Certification · September 2023</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Contact</div>
+  <h2>Let's build<br>something <em>real.</em></h2>
+  <p>Whether you're a client, investor, or employer — I'd love to connect and explore what we can create together.</p>
+  <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+    <a class="btn-primary" href="mailto:Cyclun@gmail.com">Send a Message</a>
+  </div>
+  <div class="contact-links">
+    <a class="contact-link" href="https://www.instagram.com/robin_viopol" target="_blank">Instagram</a>
+    <a class="contact-link" href="https://x.com/robinviopol" target="_blank">X (Twitter)</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/goodnews-a-robin-viopol-148a6433a" target="_blank">LinkedIn</a>
+    <a class="contact-link" href="tel:+2340902954643">+234 090 295 4643</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Robin Viopol</span> — Robin Mfon Asuquo</p>
+  <p>Co-Founder, <span>Cyclun</span> · Akwa Ibom, Nigeria</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+  // ── Scroll animations ──────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Mobile menu ────────────────────────────────────────────────
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    if (links) {
+      const open = links.style.display === 'flex';
+      links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:#111;padding:2rem;gap:1.5rem;border-bottom:0.5px solid rgba(201,146,42,0.15);z-index:99;';
+      if (cta) cta.style.display = open ? 'none' : 'block';
+    }
+  }
+
+  // ── Active nav ─────────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+
+  // ── Chart defaults ─────────────────────────────────────────────
+  Chart.defaults.color = '#7A7570';
+  Chart.defaults.font.family = "'Space Mono', monospace";
+  Chart.defaults.font.size = 9;
+
+  const GOLD = '#C9922A';
+  const GOLD_LIGHT = '#EAB95A';
+  const GOLD_DIM = '#5C3D0E';
+
+  const tooltip = {
+    backgroundColor: '#111111',
+    borderColor: 'rgba(201,146,42,0.4)',
+    borderWidth: 0.5,
+    titleColor: '#C9922A',
+    bodyColor: '#E8E4DC',
+    padding: 10,
+    cornerRadius: 2,
+    displayColors: true,
+    boxWidth: 8, boxHeight: 8,
+    callbacks: {}
+  };
+
+  function gridColor() { return 'rgba(201,146,42,0.06)'; }
+
+  function lineOpts(labels, datasets, yLabel) {
+    return {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 1400, easing: 'easeInOutQuart' },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { ...tooltip, callbacks: { label: ctx => ` ${ctx.dataset.label}: ${yLabel ? yLabel(ctx.parsed.y) : ctx.parsed.y}` } }
+        },
+        scales: {
+          x: {
+            grid: { color: gridColor(), drawBorder: false },
+            ticks: { maxRotation: 0, padding: 6 },
+            border: { color: 'rgba(201,146,42,0.1)' }
+          },
+          y: {
+            grid: { color: gridColor(), drawBorder: false },
+            ticks: { padding: 8, callback: v => yLabel ? yLabel(v) : v },
+            border: { color: 'transparent' }
+          }
+        }
+      }
+    };
+  }
+
+  function donutOpts(labels, data, colors) {
+    return {
+      type: 'doughnut',
+      data: { labels, datasets: [{ data, backgroundColor: colors, borderColor: '#0D0D0D', borderWidth: 3, hoverOffset: 8 }] },
+      options: {
+        responsive: false,
+        cutout: '72%',
+        animation: { duration: 1400, animateRotate: true },
+        plugins: {
+          legend: { display: false },
+          tooltip: { ...tooltip, callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
+        }
+      }
+    };
+  }
+
+  function makeArea(data, color) {
+    const rgb = color === GOLD ? '201,146,42' : color === GOLD_LIGHT ? '234,185,90' : '92,61,14';
+    return {
+      data,
+      borderColor: color,
+      borderWidth: 1.5,
+      backgroundColor: `rgba(${rgb}, 0.1)`,
+      fill: true,
+      tension: 0.45,
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      pointBackgroundColor: color,
+      pointBorderColor: '#0D0D0D',
+      pointBorderWidth: 1.5
+    };
+  }
+
+  window.addEventListener('load', () => {
+
+    // ── DEMZ LABS ─────────────────────────────────
+    new Chart(document.getElementById('demzLine'), lineOpts(
+      ['Dec','Jan','Feb','Mar','Apr','May'],
+      [{ ...makeArea([1200,3200,5800,7600,9400,12400], GOLD), label: 'Community Members' }],
+      v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v
+    ));
+    new Chart(document.getElementById('demzDonut'), donutOpts(
+      ['Twitter/X','Discord','Telegram'], [42,31,27], [GOLD, GOLD_LIGHT, GOLD_DIM]
+    ));
+
+    // ── WEB3NIGERIA ────────────────────────────────
+    new Chart(document.getElementById('w3nLine'), lineOpts(
+      ['Nov','Dec','Jan','Feb','Mar','Apr'],
+      [
+        { ...makeArea([12000,18000,26000,34000,42000,50000], GOLD), label: 'Total Members' },
+        { ...makeArea([3000,5200,8800,12400,15600,18200], GOLD_LIGHT), label: 'MAU' }
+      ],
+      v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v
+    ));
+    new Chart(document.getElementById('w3nDonut'), donutOpts(
+      ['Events','Online','Partners'], [38,44,18], [GOLD, GOLD_LIGHT, GOLD_DIM]
+    ));
+
+    // ── LOCALSOLANA ────────────────────────────────
+    new Chart(document.getElementById('localLine'), lineOpts(
+      ['Jul','Aug','Sep','Oct','Nov','Dec','Jan'],
+      [
+        { ...makeArea([4500,7200,9800,13000,16200,20500,25000], GOLD), label: 'Registered Users' },
+        { ...makeArea([800,1400,2000,2600,3100,3500,3800], GOLD_LIGHT), label: 'DAU' }
+      ],
+      v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v
+    ));
+    new Chart(document.getElementById('localDonut'), donutOpts(
+      ['Referral','Organic','Events'], [45,33,22], [GOLD, GOLD_LIGHT, GOLD_DIM]
+    ));
+
+    // ── OPENWAVER ──────────────────────────────────
+    new Chart(document.getElementById('openLine'), lineOpts(
+      ['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'],
+      [{ ...makeArea([2,4,6,8,10,13,16,18,20], GOLD), label: 'Active Clients' }],
+      v => v
+    ));
+    new Chart(document.getElementById('openDonut'), donutOpts(
+      ['Strategy','Operations','Outreach'], [50,30,20], [GOLD, GOLD_LIGHT, GOLD_DIM]
+    ));
+
+    // ── PITCHWARRIOR ───────────────────────────────
+    new Chart(document.getElementById('pitchLine'), lineOpts(
+      ['Q3 \'22','Q4 \'22','Q1 \'23','Q2 \'23','Q3 \'23'],
+      [{ ...makeArea([82,134,162,185,247], GOLD), label: 'ROI %' }],
+      v => v + '%'
+    ));
+    new Chart(document.getElementById('pitchDonut'), donutOpts(
+      ['Paid Ads','Content','Events'], [48,32,20], [GOLD, GOLD_LIGHT, GOLD_DIM]
+    ));
+
+  });
+</script>
+</body>
+</html>
